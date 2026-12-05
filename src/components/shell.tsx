@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, CalendarPlus, ShoppingBasket, LogOut, CookingPot, Heart } from "lucide-react";
+import { BookOpen, CalendarPlus, ShoppingBasket, LogOut, CookingPot } from "lucide-react";
 import { signOut } from "@/app/actions";
 import clsx from "clsx";
 import { useState, useTransition } from "react";
@@ -48,18 +48,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <div className="sidebar">
         <Link href="/recettes" className="brand" aria-label="À table, accueil">
           <span className="brand-mark">
-            <CookingPot size={23} />
+            <CookingPot size={23} aria-hidden="true" />
           </span>
           <span>
             à table<span className="brand-dot">.</span>
           </span>
         </Link>
-        <div className="workspace-label">
-          <Heart size={13} /> Notre cuisine
-        </div>
         <nav className="desktop-nav" aria-label="Navigation principale">
           {links.map(({ href, label, icon: Icon }) => (
             <Link
@@ -68,34 +65,29 @@ export function Shell({ children }: { children: React.ReactNode }) {
               className={clsx("nav-link", path.startsWith(href) && "active")}
               aria-current={path.startsWith(href) ? "page" : undefined}
             >
-              <Icon size={20} />
+              <Icon size={20} aria-hidden="true" />
               {label}
             </Link>
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="household">
-            <span className="avatar">N</span>
-            <div>
-              <strong>Notre espace</strong>
-              <span>Une cuisine à deux</span>
-            </div>
-          </div>
           <LogoutButton />
         </div>
-      </aside>
+      </div>
       <header className="mobile-header">
-        <Link href="/recettes" className="brand">
+        <Link href="/recettes" className="brand" aria-label="À table, accueil">
           <span className="brand-mark">
-            <CookingPot size={20} />
+            <CookingPot size={20} aria-hidden="true" />
           </span>
           <span>
             à table<span className="brand-dot">.</span>
           </span>
         </Link>
-        <LogoutButton mobile />
+        <div className="mobile-logout">
+          <LogoutButton mobile />
+        </div>
       </header>
-      <main className="main-content" id="main">
+      <main className="main-content" id="main" tabIndex={-1}>
         {children}
       </main>
       <nav className="bottom-nav" aria-label="Navigation principale">
@@ -106,7 +98,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             className={clsx(path.startsWith(href) && "active")}
             aria-current={path.startsWith(href) ? "page" : undefined}
           >
-            <Icon size={22} />
+            <Icon size={22} aria-hidden="true" />
             <span>{label}</span>
           </Link>
         ))}

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useOptimistic, useState, useTransition } from "react";
-import { Check, CheckCheck, ShoppingBasket, CalendarPlus } from "lucide-react";
+import { CalendarPlus, Check, ShoppingBasket } from "lucide-react";
 import { AISLES, formatAmount, type ShoppingItem, type ShoppingList } from "@/lib/domain";
 import { setChecked } from "@/app/actions";
 import { EmptyState, ErrorMessage } from "./ui";
@@ -56,15 +56,12 @@ export function ShoppingListView({ list }: { list: ShoppingList | null }) {
     <>
       <div className="page-header">
         <div>
-          <p className="eyebrow">DIRECTION LE MARCHÉ</p>
-          <h1>
-            Les courses<span className="heading-dot">.</span>
-          </h1>
-          <p>
-            {list
-              ? `Tout pour ${list.dish_count} plat${list.dish_count > 1 ? "s" : ""}, rangé par rayon.`
-              : "La liste qui nous simplifie les courses."}
-          </p>
+          <h1>Les courses</h1>
+          {list && (
+            <p>
+              {list.dish_count} plat{list.dish_count !== 1 ? "s" : ""} au menu
+            </p>
+          )}
         </div>
         {list && (
           <Link href="/preparer" className="button button-secondary">
@@ -75,26 +72,27 @@ export function ShoppingListView({ list }: { list: ShoppingList | null }) {
       {!list ? (
         <EmptyState
           icon={ShoppingBasket}
-          title="Le panier attend ses petits plats."
+          title="Aucune liste de courses"
           action={
             <Link href="/preparer" className="button button-primary">
               <CalendarPlus size={18} /> Choisir les plats
             </Link>
           }
         >
-          Sélectionnez quelques recettes pour retrouver ici les ingrédients à acheter.
+          Ajoutez des recettes au menu pour préparer votre liste.
+        </EmptyState>
+      ) : total === 0 ? (
+        <EmptyState icon={ShoppingBasket} title="Aucun article à acheter">
+          La liste générée ne contient aucun ingrédient.
         </EmptyState>
       ) : (
         <>
           <div className={`shopping-progress ${finished ? "finished" : ""}`}>
-            <div className="progress-icon">
-              {finished ? <CheckCheck size={25} /> : <ShoppingBasket size={25} />}
-            </div>
             <div className="progress-copy">
-              <strong>{finished ? "Tout est dans le caddie !" : "Notre panier se remplit"}</strong>
-              <span>
+              <span role="status" aria-atomic="true">
                 {checkedCount} sur {total} articles cochés
               </span>
+              {finished && <strong>Courses terminées</strong>}
             </div>
             <div
               className="progress-track"
@@ -104,11 +102,8 @@ export function ShoppingListView({ list }: { list: ShoppingList | null }) {
               aria-valuemax={total}
               aria-valuenow={checkedCount}
             >
-              <span style={{ width: `${total ? (checkedCount / total) * 100 : 0}%` }} />
+              <span style={{ transform: `scaleX(${checkedCount / total})` }} />
             </div>
-            <strong className="progress-percent">
-              {total ? Math.round((checkedCount / total) * 100) : 0}%
-            </strong>
           </div>
           <div className="aisle-grid">
             {AISLES.map((aisle) => {
@@ -118,9 +113,6 @@ export function ShoppingListView({ list }: { list: ShoppingList | null }) {
               return (
                 <section className="aisle-panel" key={aisle.id}>
                   <div className="aisle-header">
-                    <span className="aisle-emoji" aria-hidden="true">
-                      {aisle.icon}
-                    </span>
                     <h2>{aisle.name}</h2>
                     <span
                       className={complete === items.length ? "aisle-count complete" : "aisle-count"}
@@ -137,10 +129,6 @@ export function ShoppingListView({ list }: { list: ShoppingList | null }) {
               );
             })}
           </div>
-          <p className="shopping-footnote">
-            Cochez un article quand il est dans le caddie. Votre liste est enregistrée au fur et à
-            mesure.
-          </p>
         </>
       )}
     </>

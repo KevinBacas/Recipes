@@ -169,7 +169,11 @@ export function PreparationView({
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
-  const [error, setError] = useState("");
+  const [selectionError, setSelectionError] = useState<{
+    recipeId: string;
+    message: string;
+  } | null>(null);
+  const [generationError, setGenerationError] = useState("");
   const autosaves = useRef(new Map<string, PortionAutosave>());
   const operations = useRef(new Set<Promise<unknown>>());
   const [pendingOperations, setPendingOperations] = useState(0);
@@ -203,27 +207,30 @@ export function PreparationView({
     return generateList(activeListId);
   };
   const addRecipe = (recipe: RecipeSummary) => {
-    setError("");
+    setSelectionError(null);
     startTransition(async () => {
       try {
         const result = await trackOperation(() =>
           saveSelection({ recipeId: recipe.id, servings: recipe.servings }),
         );
-        if (!result.ok) setError(result.error);
+        if (!result.ok) setSelectionError({ recipeId: recipe.id, message: result.error });
       } catch {
-        setError("Le plat n’a pas pu être ajouté. Réessayez.");
+        setSelectionError({
+          recipeId: recipe.id,
+          message: "Le plat n’a pas pu être ajouté. Réessayez.",
+        });
       }
     });
   };
   const generateAndNavigate = () => {
-    setError("");
+    setGenerationError("");
     startTransition(async () => {
       try {
         const result = await generate();
-        if (!result.ok) setError(result.error);
+        if (!result.ok) setGenerationError(result.error);
         else router.push("/courses");
       } catch {
-        setError("La liste n’a pas pu être générée. Réessayez.");
+        setGenerationError("La liste n’a pas pu être générée. Réessayez.");
       }
     });
   };
@@ -231,15 +238,9 @@ export function PreparationView({
     <>
       <div className="page-header">
         <div>
-          <p className="eyebrow">LES PROCHAINS PETITS PLATS</p>
-          <h1>
-            On mange quoi<span className="heading-dot"> ?</span>
-          </h1>
-          <p>Choisissez les plats, ajustez les portions, et les courses suivent.</p>
+          <h1>On mange quoi&nbsp;?</h1>
+          <p>Choisissez les plats et ajustez les portions.</p>
         </div>
-        <span className="pill">
-          <Users size={15} /> À deux, ou plus
-        </span>
       </div>
       {!recipes.length ? (
         <EmptyState
@@ -256,46 +257,65 @@ export function PreparationView({
       ) : (
         <div className="preparation-grid">
           <section>
+            <a
+              className="selection-jump"
+              href="#selection"
+              aria-label={`Voir la sélection, ${selections.length} plat${selections.length === 1 ? "" : "s"} à préparer`}
+            >
+              <ShoppingBasket size={17} aria-hidden="true" />
+              Voir la sélection
+              <span>{selections.length}</span>
+            </a>
             <div className="section-title">
               <h2>À mettre au menu</h2>
-              <span>{recipes.length} recettes</span>
-            </div>
-            <div className="recipe-picker">
-              {recipes.map((recipe) => (
-                <div className="picker-recipe" key={recipe.id}>
-                  <span className="dish-icon">
-                    <CookingPot size={23} />
-                  </span>
-                  <div>
-                    <Link href={`/recettes/${recipe.id}`}>{recipe.title}</Link>
-                    <p>{recipe.ingredient_count} ingrédients</p>
-                  </div>
-                  <button
-                    type="button"
-                    className="button button-secondary small"
-                    disabled={pending || pendingOperations > 0}
-                    aria-label={`Ajouter ${recipe.title} aux plats`}
-                    onClick={() => addRecipe(recipe)}
-                  >
-                    <Plus size={17} />
-                    <span>Ajouter</span>
-                  </button>
-                </div>
-              ))}
-            </div>
-            {error && <ErrorMessage>{error}</ErrorMessage>}
-          </section>
-          <section className="menu-panel">
-            <div className="menu-panel-header">
-              <span className="pill orange">
-                <CalendarPlus size={14} /> Notre sélection
+              <span>
+                {recipes.length} recette{recipes.length !== 1 ? "s" : ""}
               </span>
-              <h2>
+            </div>
+            <ul className="recipe-picker" role="list">
+              {recipes.map((recipe) => (
+                <li key={recipe.id}>
+                  <div className="picker-recipe">
+                    <span className="dish-icon">
+                      <CookingPot size={23} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <Link href={`/recettes/${recipe.id}`}>{recipe.title}</Link>
+                      <p>
+                        {recipe.ingredient_count} ingrédient
+                        {recipe.ingredient_count !== 1 ? "s" : ""}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      className="button button-secondary small"
+                      disabled={pending || pendingOperations > 0}
+                      aria-label={`Ajouter ${recipe.title} aux plats`}
+                      onClick={() => addRecipe(recipe)}
+                    >
+                      <Plus size={17} aria-hidden="true" />
+                      <span>Ajouter</span>
+                    </button>
+                  </div>
+                  {selectionError?.recipeId === recipe.id && (
+                    <ErrorMessage>{selectionError.message}</ErrorMessage>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section
+            className="menu-panel"
+            id="selection"
+            tabIndex={-1}
+            aria-labelledby="selection-title"
+          >
+            <div className="menu-panel-header">
+              <h2 id="selection-title">
                 {selections.length
                   ? `${selections.length} plat${selections.length > 1 ? "s" : ""} à préparer`
-                  : "Le menu se prépare"}
+                  : "Votre sélection"}
               </h2>
-              <p>Les portions sont enregistrées automatiquement.</p>
             </div>
             <div className="selected-dishes">
               {selections.length ? (
@@ -346,7 +366,7 @@ export function PreparationView({
                   {pending ? <Spinner /> : <ShoppingBasket size={18} />}Générer les courses
                 </button>
               )}
-              <p>Les ingrédients communs sont additionnés automatiquement.</p>
+              {generationError && <ErrorMessage>{generationError}</ErrorMessage>}
             </div>
           </section>
         </div>

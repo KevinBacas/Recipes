@@ -44,5 +44,31 @@
   "localSkills": [
     "recipes-maintainability",
     "recipes-docs-sync"
+  ],
+  "copiedSkills": [
+    {
+      "name": "frontend-design",
+      "repository": "https://github.com/KevinBacas/ExpensePlanner",
+      "commit": "50920e3cd39a751221fc31e9ca65e4c85a92062c",
+      "path": ".agents/skills/frontend-design",
+      "fileCount": 2,
+      "treeSha256": "7e9c2af00fd5b3144f49ce6fb1b16037b392ab9c2f049423b0b6114d99381ba2"
+    },
+    {
+      "name": "web-design-guidelines",
+      "repository": "https://github.com/KevinBacas/ExpensePlanner",
+      "commit": "50920e3cd39a751221fc31e9ca65e4c85a92062c",
+      "path": ".agents/skills/web-design-guidelines",
+      "fileCount": 2,
+      "treeSha256": "fcbcb524bfd79565d5140f0e6e29d36a88359b408551f1d27240b6c9cdb5b130"
+    },
+    {
+      "name": "anti-ui-slop",
+      "repository": "https://github.com/KevinBacas/ExpensePlanner",
+      "commit": "50920e3cd39a751221fc31e9ca65e4c85a92062c",
+      "path": ".agents/skills/anti-ui-slop",
+      "fileCount": 28,
+      "treeSha256": "5d14bf92638b66bfe418da9f7bca0b28bee20f6a17571dd94ab3f93204a55465"
+    }
   ]
 }

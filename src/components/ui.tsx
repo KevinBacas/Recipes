@@ -6,7 +6,7 @@ import type { ActionResult } from "@/lib/domain";
 export function ErrorMessage({ children }: { children: React.ReactNode }) {
   return (
     <div className="error-message" role="alert">
-      <AlertCircle size={18} />
+      <AlertCircle size={18} aria-hidden="true" />
       <span>{children}</span>
     </div>
   );
@@ -28,7 +28,7 @@ export function EmptyState({
   return (
     <div className="empty-state">
       <span className="empty-icon">
-        <Icon size={34} strokeWidth={1.5} />
+        <Icon size={30} strokeWidth={1.5} aria-hidden="true" />
       </span>
       <h2>{title}</h2>
       <p>{children}</p>

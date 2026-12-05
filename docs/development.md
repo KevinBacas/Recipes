@@ -89,9 +89,9 @@ délégation à Luna ou Sol et la revue indépendante par Astra selon le changem
 et les rôles du dépôt. Consulter le guide pour l'activation dans le client,
 les missions, les replis et les critères de livraison.
 
-## Skills du bundle 2
+## Skills du dépôt
 
-Les six skills sont stockés en fichiers réels dans `.agents/skills/`, pour être
+Les skills sont stockés en fichiers réels dans `.agents/skills/`, pour être
 partageables avec le dépôt. [AGENTS.md](../AGENTS.md) décrit leurs déclencheurs.
 `recipes-maintainability` guide les évolutions de code ; `recipes-docs-sync` relie
 chaque changement aux documents dont il faut vérifier l'actualité.
@@ -103,6 +103,13 @@ pas un lockfile du CLI `skills`. Les deux skills Recipes sont maintenus ici.
 La licence Supabase est conservée dans `.agents/licenses/`. Les skills Vercel
 conservent leur déclaration de licence MIT dans leurs fichiers amont ; leur dépôt
 source ne fournit pas de fichier de licence racine à ce commit.
+
+Les skills `frontend-design`, `web-design-guidelines` et `anti-ui-slop` reprennent
+les copies d’Expense Manager consignées dans le manifeste. Ils couvrent la
+conception de l’interface, l’audit d’accessibilité et la vérification visuelle.
+Le guide d’interface Vercel est fourni dans le skill, avec son empreinte et son
+commit source. Les licences et les attributions fournies par les copies sont
+conservées dans leurs dossiers.
 
 `.gitattributes` laisse les espaces Markdown et les lignes finales des copies
 officielles inchangés lors des contrôles Git. Le fichier de types Supabase généré

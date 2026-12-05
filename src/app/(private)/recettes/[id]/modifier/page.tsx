@@ -15,12 +15,7 @@ export default async function Edit({ params }: { params: Promise<{ id: string }>
         <ArrowLeft size={17} /> {recipe.title}
       </Link>
       <div className="page-header">
-        <div>
-          <p className="eyebrow">DANS NOTRE CARNET</p>
-          <h1>
-            Un petit ajustement<span className="heading-dot">.</span>
-          </h1>
-        </div>
+        <h1>Modifier la recette</h1>
       </div>
       <RecipeForm recipe={recipe} catalog={catalog} />
     </>

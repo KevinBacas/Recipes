@@ -48,6 +48,8 @@ ci-dessous s'applique, puis seulement les références utiles à la tâche.
 | Code applicatif, refactorisation ou dépendance | `recipes-maintainability`, avant de modifier le code |
 | Composant React, page Next.js, chargement des données | `vercel-react-best-practices` |
 | API de composant, variantes ou partage d'état à revoir | `vercel-composition-patterns` |
+| Conception ou amélioration de l’interface | `frontend-design` et `anti-ui-slop` |
+| Revue UX ou accessibilité web | `web-design-guidelines` et `anti-ui-slop` |
 | Intégration, Auth, Storage ou Realtime Supabase | `supabase` |
 | SQL, schéma, migration, droits ou diagnostic PostgreSQL | `supabase` et `supabase-postgres-best-practices` |
 | Comportement, architecture, configuration, schéma ou procédure modifiés | `recipes-docs-sync`, avant de terminer |

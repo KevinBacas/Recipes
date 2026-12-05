@@ -9,12 +9,7 @@ export default async function NewRecipe() {
         <ArrowLeft size={17} /> Nos recettes
       </Link>
       <div className="page-header">
-        <div>
-          <p className="eyebrow">UNE NOUVELLE IDÉE</p>
-          <h1>
-            On note la recette<span className="heading-dot">.</span>
-          </h1>
-        </div>
+        <h1>Nouvelle recette</h1>
       </div>
       <RecipeForm catalog={await getCatalog()} />
     </>

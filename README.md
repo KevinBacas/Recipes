@@ -77,6 +77,7 @@ Le build utilise Webpack pour fonctionner aussi dans les environnements où les 
 
 ## Fonctionnement
 
+- Le carnet se recherche par titre, avec ou sans accents. Sur téléphone, **Voir la sélection** permet de rejoindre les plats choisis depuis le catalogue de **Préparer**.
 - Une recette conserve ses portions d’origine. Une portion peut être une part, une pièce (par exemple un cookie) ou une préparation entière : elle ne représente pas nécessairement une personne. L’ajout depuis **Préparer** reprend ce nombre de portions par défaut ; l’affichage et chaque occurrence d’un plat peuvent ensuite utiliser un autre nombre de portions.
 - Sur **Préparer**, les portions s’enregistrent automatiquement après une courte pause de saisie, ou dès que le champ perd le focus. La génération attend les sauvegardes en cours. Une valeur invalide ou un enregistrement échoué bloque la génération et peut être corrigé ou réessayé.
 - La génération attend les ajouts et retraits de plats déjà lancés. Lorsqu’une recette est modifiée sur l’autre appareil, un formulaire local déjà modifié signale le conflit et demande de charger la dernière version ; la sauvegarde vérifie aussi la révision en base.

@@ -25,10 +25,9 @@ export function RecipeDetail({ recipe }: { recipe: Recipe }) {
       </Link>
       <div className="detail-heading">
         <div>
-          <p className="eyebrow">DANS NOTRE CARNET</p>
           <h1>{recipe.title}</h1>
           <p>
-            {recipe.ingredients.length} ingrédients · recette pour {recipe.servings} portion
+            Recette pour {recipe.servings} portion
             {recipe.servings !== 1 ? "s" : ""}
           </p>
         </div>
